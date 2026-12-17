@@ -1,0 +1,183 @@
+# Bill of materials of the FlexRAN L1-only image (base build): the minimum set of files needed to start l1app in xRAN mode,
+# staged by image/base_l1/build_image.sh (see image/base_l1/README.md, "Image contents"). Paths starting with './' are
+# relative to the FlexRAN L1 software directory (flexran-l1-sw), and './sdk/${SDK_BUILD}/' is the SDK build of the FlexRAN
+# environment (DIR_WIRELESS_SDK). Other paths are expanded with the FlexRAN environment variables. [extra] is not used.
+# The shared libraries of the system needed by l1app are not listed: build_image.sh resolves them with ldd.
+
+[generic]
+# L1 application, and the BASE launcher and xRAN mode configuration files
+./bin/nr5g/gnb/l1/l1app
+./bin/nr5g/gnb/l1/base/l1.sh
+./bin/nr5g/gnb/l1/base/phycfg_xran.xml
+./bin/nr5g/gnb/l1/base/xrancfg_sub6.xml
+# 8T8R broadcast beam weights, loaded at start-up from the L1 directory (nCell0BfwFileName of phycfg_xran.xml)
+./bin/nr5g/gnb/l1/breadcastbfw8TR_22set.csv
+# L1 tables
+./bin/nr5g/gnb/l1/table/common/nr_mcs_tbs_table_1.bin
+./bin/nr5g/gnb/l1/table/common/nr_mcs_tbs_table_2.bin
+./bin/nr5g/gnb/l1/table/common/nr_mcs_tbs_table_3.bin
+./bin/nr5g/gnb/l1/table/common/polarTableIndex.bin
+./bin/nr5g/gnb/l1/table/common/polarTableInfo.bin
+./bin/nr5g/gnb/l1/table/common/polarTableInfoSort.bin
+./bin/nr5g/gnb/l1/table/common/polarTableInterleaver.bin
+./bin/nr5g/gnb/l1/table/common/pss_table.bin
+./bin/nr5g/gnb/l1/table/common/sss_table.bin
+./bin/nr5g/gnb/l1/table/common/pucch_f0_zc_table_int16.bin
+./bin/nr5g/gnb/l1/table/common/pucch_f0f1_zc_table_fp16.bin
+./bin/nr5g/gnb/l1/table/common/pucch_f0f1_zc_table_int16.bin
+./bin/nr5g/gnb/l1/table/common/ExpdIntrpWeightLookupTbMmse.bin
+./bin/nr5g/gnb/l1/table/common/ExpdNMSEInterpLookupTbLinear.bin
+./bin/nr5g/gnb/l1/table/common/ExpdNMSEInterpLookupTbMmse.bin
+# SDK tables: lib_cestimate_5gnr
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/DS24est_mmse_4TAP_coeffTable_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/DS24est_mmse_4TAP_coeffTable_fp32.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/DS24est_mmse_4TAP_coeffTable_int16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/DS24est_mmse_4TAP_statisTable_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/DS24est_mmse_4TAP_statisTable_int16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type1_average_1rb_w_sinc_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type1_average_1rb_w_sinc_int16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type1_average_2rb_w_sinc_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type1_average_2rb_w_sinc_int16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type1_average_4rb_w_sinc_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type1_average_4rb_w_sinc_int16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type1_average_colored_1rb_w_sinc_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type1_average_colored_1rb_w_sinc_int16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type1_average_colored_2rb_w_sinc_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type1_average_colored_2rb_w_sinc_int16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type1_average_colored_4rb_w_sinc_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type1_average_colored_4rb_w_sinc_int16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type1_w_2rb_sinc.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type1_w_2rb_sinc_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type1_w_4rb_sinc.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type1_w_4rb_sinc_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type1_w_sinc.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type1_w_sinc_color_noise.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type1_w_sinc_color_noise_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type1_w_sinc_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type2_w_2rb_sinc.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type2_w_2rb_sinc_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type2_w_4rb_sinc.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type2_w_4rb_sinc_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type2_w_sinc.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/ce_type2_w_sinc_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_4REdist_16TAP_table.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_4REdist_16TAP_table_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_4REdist_3TAP_table.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_4REdist_3TAP_table_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_4REdist_4TAP_table.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_4REdist_4TAP_table_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_4REdist_8TAP_table.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_4REdist_8TAP_table_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_6REdist_16TAP_table.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_6REdist_16TAP_table_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_6REdist_2TAP_table.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_6REdist_2TAP_table_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_6REdist_4TAP_table.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_6REdist_4TAP_table_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_6REdist_8TAP_table.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_6REdist_8TAP_table_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_nTAP_statisPwrSum_4REdist_16TAP.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_nTAP_statisPwrSum_4REdist_3TAP.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_nTAP_statisPwrSum_4REdist_4TAP.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_nTAP_statisPwrSum_4REdist_8TAP.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_nTAP_statisPwrSum_6REdist_16TAP.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_nTAP_statisPwrSum_6REdist_2TAP.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_nTAP_statisPwrSum_6REdist_4TAP.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/chan_mmseFilter_nTAP_statisPwrSum_6REdist_8TAP.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/lte_ce_w_sinc.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/lte_ce_w_sinc_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/mmse_coeff_lookup_table.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/mmse_coeff_lookup_table_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/mmse_coeff_scaling_factor_lookup_table.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/mmse_coeff_scaling_factor_lookup_table_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_cestimate_5gnr/mmse_nn_weights_ds_tiny_float32.bin
+# SDK tables: lib_polar_rate_dematching_5gnr
+./sdk/${SDK_BUILD}/source/phy/lib_polar_rate_dematching_5gnr/polarTableIndex.bin
+./sdk/${SDK_BUILD}/source/phy/lib_polar_rate_dematching_5gnr/polarTableInfo.bin
+./sdk/${SDK_BUILD}/source/phy/lib_polar_rate_dematching_5gnr/polarTableInfoSort.bin
+./sdk/${SDK_BUILD}/source/phy/lib_polar_rate_dematching_5gnr/polarTableInterleaver.bin
+# SDK tables: lib_pucch_cestimate_5gnr
+./sdk/${SDK_BUILD}/source/phy/lib_pucch_cestimate_5gnr/pucch_f2_ce_w_sinc.bin
+./sdk/${SDK_BUILD}/source/phy/lib_pucch_cestimate_5gnr/pucch_f2_ce_w_sinc_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_pucch_cestimate_5gnr/pucch_f3_ce_w_sinc.bin
+./sdk/${SDK_BUILD}/source/phy/lib_pucch_cestimate_5gnr/pucch_f3_ce_w_sinc_fp16.bin
+# SDK tables: lib_rate_matching
+./sdk/${SDK_BUILD}/source/phy/lib_rate_matching/phy_rate_match_nindex_null.bin
+./sdk/${SDK_BUILD}/source/phy/lib_rate_matching/phy_rate_match_nnum_null.bin
+./sdk/${SDK_BUILD}/source/phy/lib_rate_matching/phy_rate_match_ratetable.bin
+# SDK tables: lib_srs_cestimate_5gnr
+./sdk/${SDK_BUILD}/source/phy/lib_srs_cestimate_5gnr/srs_delay_spread_threshold_factor_4ants_comb2.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_cestimate_5gnr/srs_delay_spread_threshold_factor_4ants_comb4.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_cestimate_5gnr/srs_remove_taylor_win_comb2.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_cestimate_5gnr/srs_remove_taylor_win_comb2_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_cestimate_5gnr/srs_remove_taylor_win_comb4.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_cestimate_5gnr/srs_remove_taylor_win_comb4_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_cestimate_5gnr/srs_taylor_win_comb2.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_cestimate_5gnr/srs_taylor_win_comb2_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_cestimate_5gnr/srs_taylor_win_comb4.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_cestimate_5gnr/srs_taylor_win_comb4_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_cestimate_5gnr/srs_wiener_sinc_comb2.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_cestimate_5gnr/srs_wiener_sinc_comb2_w_4rb.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_cestimate_5gnr/srs_wiener_sinc_comb2_w_4rb_avg.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_cestimate_5gnr/srs_wiener_sinc_comb2_w_4rb_avg_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_cestimate_5gnr/srs_wiener_sinc_comb2_w_4rb_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_cestimate_5gnr/srs_wiener_sinc_comb4.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_cestimate_5gnr/srs_wiener_sinc_comb4_w_4rb.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_cestimate_5gnr/srs_wiener_sinc_comb4_w_4rb_avg.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_cestimate_5gnr/srs_wiener_sinc_comb4_w_4rb_avg_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_cestimate_5gnr/srs_wiener_sinc_comb4_w_4rb_fp16.bin
+# SDK tables: lib_srs_edge_rb_cestimate_5gnr
+./sdk/${SDK_BUILD}/source/phy/lib_srs_edge_rb_cestimate_5gnr/srs_wiener_table_12sc_comb4_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_edge_rb_cestimate_5gnr/srs_wiener_table_12sc_comb4_fxp.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_edge_rb_cestimate_5gnr/srs_wiener_table_12sc_comb4_mu0_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_edge_rb_cestimate_5gnr/srs_wiener_table_12sc_comb4_mu0_fxp.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_edge_rb_cestimate_5gnr/srs_wiener_table_comb2_Locc1.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_edge_rb_cestimate_5gnr/srs_wiener_table_comb2_Locc2.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_edge_rb_cestimate_5gnr/srs_wiener_table_comb2_Locc4.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_edge_rb_cestimate_5gnr/srs_wiener_table_comb2_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_edge_rb_cestimate_5gnr/srs_wiener_table_comb2_fxp.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_edge_rb_cestimate_5gnr/srs_wiener_table_comb2_mu0_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_edge_rb_cestimate_5gnr/srs_wiener_table_comb2_mu0_fxp.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_edge_rb_cestimate_5gnr/srs_wiener_table_comb4_Locc1.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_edge_rb_cestimate_5gnr/srs_wiener_table_comb4_Locc2.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_edge_rb_cestimate_5gnr/srs_wiener_table_comb4_Locc3.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_edge_rb_cestimate_5gnr/srs_wiener_table_comb4_Locc4.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_edge_rb_cestimate_5gnr/srs_wiener_table_comb4_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_edge_rb_cestimate_5gnr/srs_wiener_table_comb4_fxp.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_edge_rb_cestimate_5gnr/srs_wiener_table_comb4_mu0_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_srs_edge_rb_cestimate_5gnr/srs_wiener_table_comb4_mu0_fxp.bin
+# SDK tables: lib_turbo
+./sdk/${SDK_BUILD}/source/phy/lib_turbo/Fast_LteTurboInterleaver.bin
+./sdk/${SDK_BUILD}/source/phy/lib_turbo/TurboInterleaver.dat
+./sdk/${SDK_BUILD}/source/phy/lib_turbo/kidx_k_nmaxrep_shuf.bin
+./sdk/${SDK_BUILD}/source/phy/lib_turbo/output_win_table8.bin
+# SDK tables: lib_zc_sequence_gen
+./sdk/${SDK_BUILD}/source/phy/lib_zc_sequence_gen/gZcBaseSeq36PlusTable_fp16.bin
+./sdk/${SDK_BUILD}/source/phy/lib_zc_sequence_gen/gZcBaseSeq36PlusTable_int16.bin
+
+[library]
+# Intel oneAPI runtime libraries (compiler, IPP, MKL)
+$CMPLR_ROOT/lib/libiomp5.so*
+$CMPLR_ROOT/lib/libirc.so*
+$CMPLR_ROOT/lib/libimf.so*
+$CMPLR_ROOT/lib/libsvml.so*
+$CMPLR_ROOT/lib/libintlc.so*
+$CMPLR_ROOT/lib/libirng.so*
+$CMPLR_ROOT/lib/libsycl.so*
+$CMPLR_ROOT/lib/libur_loader.so*
+$IPPROOT/lib/libipps.so*
+$IPPROOT/lib/libippe.so*
+$IPPROOT/lib/libippcore.so*
+$IPPROOT/lib/libippsy8.so*
+$IPPROOT/lib/libippey8.so*
+$IPPROOT/lib/libippsl9.so*
+$IPPROOT/lib/libippel9.so*
+$IPPROOT/lib/libippsk0.so*
+$IPPROOT/lib/libippek0.so*
+$IPPROOT/lib/libippsd1.so*
+$IPPROOT/lib/libipped1.so*
+$MKLROOT/lib/libmkl_intel_lp64.so*
+$MKLROOT/lib/libmkl_core.so*
+$MKLROOT/lib/libmkl_intel_thread.so*
+$MKLROOT/lib/libmkl_avx512.so.*
+$MKLROOT/lib/libmkl_avx2.so*
