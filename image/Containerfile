@@ -1,0 +1,31 @@
+# FlexRAN L1 (l1app) image of one ISA. Built from the context staged by build_image.sh, see README.md.
+
+ARG BASE_IMAGE=docker.io/library/ubuntu:26.04
+FROM ${BASE_IMAGE}
+
+ARG FLEXRAN_VERSION=unknown
+ARG ISA=unknown
+
+LABEL key_name="flexran" \
+      maintainer="PASD_RIE" \
+      org.opencontainers.image.title="FlexRAN L1" \
+      org.opencontainers.image.description="Intel FlexRAN L1 application (xRAN mode) for the base build" \
+      org.opencontainers.image.version="${FLEXRAN_VERSION}" \
+      com.intel.flexran.l1.isa="${ISA}"
+
+COPY rootfs/ /
+
+# Fail the build if any shared library needed by l1app cannot be resolved in the image.
+RUN echo /opt/flexran/lib > /etc/ld.so.conf.d/flexran.conf && \
+    ldconfig && \
+    if ldd /opt/flexran/bin/nr5g/gnb/l1/l1app | grep "not found"; then exit 1; fi
+
+# Runs as root, unlike the other FlexRAN images (uid 1250): the DPDK runtime and huge page files shared with the O-DU
+# are only accessible to their owner, so both must be the same user.
+ENV FLEXRAN_ROOT=/opt/flexran \
+    DIR_WIRELESS_SDK=/opt/flexran/sdk \
+    DIR_WIRELESS_TABLE_5G=/opt/flexran/bin/nr5g/gnb/l1/table
+
+WORKDIR /opt/flexran/bin/nr5g/gnb/l1
+
+ENTRYPOINT ["/opt/flexran/entrypoint.sh"]

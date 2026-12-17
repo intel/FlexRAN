@@ -1,0 +1,6 @@
+image/.build/
+image/.debug/
+myconfig/
+logs/
+*.tar
+*.tar.gz
